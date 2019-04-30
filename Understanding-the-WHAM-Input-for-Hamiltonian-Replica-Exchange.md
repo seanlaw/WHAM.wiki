@@ -8,11 +8,13 @@ Now, unlike Umbrella Sampling where each window uses the same Hamiltonian instea
 
 (1) calculate the biasing potential, Vbias, that was applied (in additional to the canonical Hamiltonian -i.e., in addition to your unbiased force field) to generate each of the 5 configurations. This would simply be 10 kcal/mol for each of the 5 configurations for “A”. Then you also need the hypothetical Vbias that these 5 configurations would have hypothetically experienced IF they were in environment “B” and then for environment “C”. This data would be stored in a file called, say, “v.A” and the contents would look like:
 
+<pre>
 10 20 30
 10 20 30
 10 20 30
 10 20 30
 10 20 30
+</pre>
 
 Note that there are 5 rows (for each configuration) and 3 columns (for each simulation environment). In the docs, the notation Vbias(i, j, k) refers to the “jth” structure/configuration that was generated in enviroment “i” and the biasing potential that it would experience if it would have experienced if it were placed in environment “k”. I believe that this is consistent with the notation frkm the original WHAM papers.
 
@@ -24,9 +26,13 @@ Unfortunately, in this contrived example, the “v.B” and “v.C” files woul
 
 Finally, the “metadatfile” that we call, say, “meta.ABC” should just contain the ordered input file names:
 
-v.A rc.A
-v.B rc.B
-v.C rc.C
+<pre>
+v.A 0 rc.A
+v.B 0 rc.B
+v.C 0 rc.C
+</pre>
+
+Note that the "0" are just dummy placeholder file names and are not actually used/read. The second column is typically used for when you are doing temperature replica exchange and each file would contain the total potential energy of the system at that particular temperature.  
 
 And you can execute the program with:
 
